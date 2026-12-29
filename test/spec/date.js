@@ -105,3 +105,21 @@ tape('sorts ISO dates alongside day-first dates with surrounding whitespace', fu
   document.body.removeChild(dates);
   t.end();
 });
+
+tape('sorts ISO timestamps by instant across UTC offsets', function(t) {
+  var dates = document.createElement('table');
+  dates.innerHTML =
+    '<thead><tr><th>Time</th></tr></thead><tbody>' +
+    '<tr><td>2024-01-01T00:30:00Z</td></tr>' +
+    '<tr><td>2024-01-01T01:00:00+02:00</td></tr>' +
+    '<tr><td>2023-12-31T23:00:00-03:00</td></tr></tbody>';
+  document.body.appendChild(dates);
+  new Tablesort(dates);
+
+  dates.querySelector('th').click();
+  t.equal(dates.rows[1].cells[0].textContent, '2024-01-01T01:00:00+02:00');
+  t.equal(dates.rows[2].cells[0].textContent, '2024-01-01T00:30:00Z');
+  t.equal(dates.rows[3].cells[0].textContent, '2023-12-31T23:00:00-03:00');
+  document.body.removeChild(dates);
+  t.end();
+});

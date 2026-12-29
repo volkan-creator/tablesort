@@ -3,8 +3,8 @@
 (function(){
   var parseDate = function(date) {
     date = date.trim();
-    // Keep ISO date-only values intact before converting day-first dates.
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    // Keep ISO dates and their timezone offsets intact before converting day-first dates.
+    if (/^\d{4}-\d{2}-\d{2}(?:$|T)/i.test(date)) {
       return new Date(date).getTime();
     }
 
@@ -21,9 +21,6 @@
       item.search(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i) !== -1
     ) && !isNaN(parseDate(item));
   }, function(a, b) {
-    a = a.toLowerCase();
-    b = b.toLowerCase();
-
     var aTime = parseDate(a);
     var bTime = parseDate(b);
 
